@@ -1,0 +1,50 @@
+# Build
+bin/
+obj/
+out/
+
+# User-specific files
+*.user
+*.suo
+*.userprefs
+*.rsuser
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+
+# Logs
+*.log
+logs/
+
+# NuGet
+*.nupkg
+packages/
+
+# Publish outputs (local artifacts)
+publish/
+publish-importar/
+publish-respaldo/
+publishDescargar/
+publicacionfinal/
+publicacionfinal/publish/
+
+# Test / coverage
+TestResults/
+*.trx
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Rider / ReSharper
+.idea/
+_ReSharper*/
+*.DotSettings.user
+
+# Node (if any tooling appears later)
+node_modules/
+
+# Solution/local launch files
+*.slnLaunch.user

@@ -1,0 +1,59 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35303.130
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Compartido", "Compartido\Compartido.csproj", "{870741BB-A3F5-43D2-A799-37B735F77AAE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Compartido", "Compartido", "{A7BB5C0C-D268-459D-ABB9-579AB7182168}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Microservicios", "Microservicios", "{311FE45F-D931-41B1-947D-9491862C9117}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Transacciones", "Transacciones", "{7C6C55D1-CB2B-475F-976A-9F37DE096294}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DescargarTansaccionesRindeGastosV1.Api", "Microservicios\Transacciones\DescargarTransacciones.Api\DescargarTansaccionesRindeGastosV1.Api.csproj", "{B6045749-8C38-4476-BD84-279492834BBE}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ImportarTransaccionesV1.Api", "Microservicios\Transacciones\ImportarTransacciones.API\ImportarTransaccionesV1.Api.csproj", "{C2B8FF98-7F0E-4160-9FCD-E8092F55866E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Respaldo", "Respaldo", "{F01FF2E6-939E-4582-BF29-E7A245206BA3}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Respaldo.Api", "Microservicios\Respaldo\Respaldo.Api\Respaldo.Api.csproj", "{3A7B8EDA-A33D-4006-9572-947181F46D1B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{870741BB-A3F5-43D2-A799-37B735F77AAE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{870741BB-A3F5-43D2-A799-37B735F77AAE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{870741BB-A3F5-43D2-A799-37B735F77AAE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{870741BB-A3F5-43D2-A799-37B735F77AAE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6045749-8C38-4476-BD84-279492834BBE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6045749-8C38-4476-BD84-279492834BBE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6045749-8C38-4476-BD84-279492834BBE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6045749-8C38-4476-BD84-279492834BBE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C2B8FF98-7F0E-4160-9FCD-E8092F55866E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C2B8FF98-7F0E-4160-9FCD-E8092F55866E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C2B8FF98-7F0E-4160-9FCD-E8092F55866E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C2B8FF98-7F0E-4160-9FCD-E8092F55866E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3A7B8EDA-A33D-4006-9572-947181F46D1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3A7B8EDA-A33D-4006-9572-947181F46D1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3A7B8EDA-A33D-4006-9572-947181F46D1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3A7B8EDA-A33D-4006-9572-947181F46D1B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{870741BB-A3F5-43D2-A799-37B735F77AAE} = {A7BB5C0C-D268-459D-ABB9-579AB7182168}
+		{7C6C55D1-CB2B-475F-976A-9F37DE096294} = {311FE45F-D931-41B1-947D-9491862C9117}
+		{B6045749-8C38-4476-BD84-279492834BBE} = {7C6C55D1-CB2B-475F-976A-9F37DE096294}
+		{C2B8FF98-7F0E-4160-9FCD-E8092F55866E} = {7C6C55D1-CB2B-475F-976A-9F37DE096294}
+		{F01FF2E6-939E-4582-BF29-E7A245206BA3} = {311FE45F-D931-41B1-947D-9491862C9117}
+		{3A7B8EDA-A33D-4006-9572-947181F46D1B} = {F01FF2E6-939E-4582-BF29-E7A245206BA3}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7C070DA1-3971-4DFB-B803-630A7B720B8F}
+	EndGlobalSection
+EndGlobal
