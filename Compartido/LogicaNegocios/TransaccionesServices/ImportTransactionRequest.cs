@@ -6,6 +6,7 @@ using Microsoft.Extensions.Logging;
 using Polly;
 using RestSharp;
 using System.Net;
+using System.Text;
 
 namespace Compartido.LogicaNegocios.Orders
 {
@@ -168,7 +169,7 @@ namespace Compartido.LogicaNegocios.Orders
                                     if (response.StatusCode == HttpStatusCode.OK)
                                     {
                                         LogTransaccion($"La transaccion: {transaccion.id_transaccion}, del proceso: {transaccion.Estado.descripcion}, ha finalizado exitosamente en el ERP ", true);
-
+                                        LogTransaccionRindeGastos(0,"Importacion exitosa",Convert.ToInt32(transaccion.id_transaccion));
                                         transaccion.fecha_sincronizacion = DateTime.Now;
                                         transaccion.id_estado++;
                                         transaccion.intentos = 0;
@@ -179,6 +180,7 @@ namespace Compartido.LogicaNegocios.Orders
                                     else
                                     {
                                         LogTransaccion($"La transaccion: {transaccion.id_transaccion}, ha fallado para el proceso: {transaccion.Estado.descripcion}, Errores: {response.Content} ", false);
+                                        LogTransaccionRindeGastos(1,transaccion.Estado.descripcion,Convert.ToInt32(transaccion.id_transaccion));
                                         transaccion.intentos++;
                                         transaccion.fecha_sincronizacion = DateTime.Now;
                                         transaccion.Estado = null;
@@ -248,6 +250,92 @@ namespace Compartido.LogicaNegocios.Orders
         {
             var contexto = _contextoSistemaService.Contexto;
             _respaldoAdministrar.AgregarTransaccionLog(mensaje, Configuracion.fechaInicioProceso, exito, contexto.idInterfaz, contexto.IdCompania, contexto.ConniKey, contexto.ConniToken);
+        }
+
+
+         private async void LogTransaccionRindeGastos(int peticion,string mensaje, int idTransaccion = 0)
+{
+    try
+    {
+        string ApiCliente = Convert.ToString(await ObtenerParametro("ApiCliente") ?? "1");
+        string TokenCliente = Convert.ToString(await ObtenerParametro("Authorization") ?? "1");
+
+        // 1 exitoso , 0 fallo    
+                if (peticion == 0 && idTransaccion != 0)
+                {
+                    using (var client = new HttpClient())
+                    {
+                        var request = new HttpRequestMessage(
+                            HttpMethod.Put, 
+                            $"{ApiCliente}/v1/setExpenseReportIntegration"
+                        );
+                        request.Headers.Add("Authorization",TokenCliente);
+
+                        var json = @"{
+                            ""Id"": " + idTransaccion + @",
+                            ""IntegrationStatus"": 1,
+                            ""IntegrationCode"": " + idTransaccion + @",
+                            ""IntegrationDate"": """ + DateTime.UtcNow.ToString("o") + @"""
+                        }";
+                        
+                        request.Content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                        try
+                        {
+                            var response = await client.SendAsync(request);
+                            var responseBody = await response.Content.ReadAsStringAsync();
+                            Console.WriteLine("Respuesta API:");
+                            Console.WriteLine(responseBody);
+                            response.EnsureSuccessStatusCode();
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"Error al llamar la API (exitoso): {ex.Message}");
+                        }
+                    }
+                }
+                else
+                {
+                    using (var client = new HttpClient())
+                    {
+                       
+                        var request = new HttpRequestMessage(
+                            HttpMethod.Put, 
+                            $"{ApiCliente}/v1/setExpenseReportCustomStatus"
+                        );
+
+                        request.Headers.Add("Authorization",TokenCliente);
+
+                        var safeMensaje = mensaje.Replace("\"", "\\\"");
+
+                        var json = @"{
+                            ""Id"": " + idTransaccion + @",
+                            ""IdAdmin"":300947,
+                            ""CustomStatus"": ""Error Siesa"",
+                            ""CustomMessage"":  """ + safeMensaje + @"""
+                        }";
+
+                        request.Content = new StringContent(json, Encoding.UTF8, "application/json");
+
+                        try
+                        {
+                            var response = await client.SendAsync(request);
+                            var responseBody = await response.Content.ReadAsStringAsync();
+                            Console.WriteLine("Respuesta API:");
+                            Console.WriteLine(responseBody);
+                            response.EnsureSuccessStatusCode();
+                        }
+                        catch (Exception ex)
+                        {
+                            Console.WriteLine($"Error al llamar la API (fallo): {ex.Message}");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error general en LogTransaccionRindeGastos: {ex.Message}");
+            }
         }
 
     }
